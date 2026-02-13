@@ -34,7 +34,7 @@ Un sonomètre visuel conçu pour être vidéoprojeté en classe, permettant aux 
 
 ### Option 3 : Utilisation locale
 ```bash
-git clone https://github.com/VOTRE_USERNAME/sonometre-classe.git
+git clone https://github.com/maxmoniot/sonometre-classe.git
 cd sonometre-classe
 # Ouvrez index.html dans votre navigateur
 ```
