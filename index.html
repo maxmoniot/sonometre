@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonomètre Classe</title>
+    
+    <!-- Favicons pour tous les navigateurs -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2322c55e'/%3E%3Cstop offset='100%25' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a'/%3E%3Crect x='24' y='12' width='16' height='28' rx='8' fill='url(%23g)'/%3E%3Cpath d='M18 32c0 7.7 6.3 14 14 14s14-6.3 14-14' stroke='url(%23g)' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cline x1='32' y1='46' x2='32' y2='54' stroke='url(%23g)' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='24' y1='54' x2='40' y2='54' stroke='url(%23g)' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAB8klEQVR4nO2WO0sDQRSFP0VFEcFCsLBQLGxtbPwDgo2NhY2FjYWNhY2FjYWNhY2FjY2NjY2NjY2NjY1/wEawEHygiIiIiM+oMHBhWDab3U0Wkzpw4M7OnDt3Zu7sgCr+OeoA3oAJ4BT4Bl6AB+AUuE3aoS0JqFPgAFgH+oC2OI7bVNk5YAt4StKhPwZoJfCz+OXvQgZMApsJ1fUDB8C0wvcABzHcDxzKBz6BY2BWlZ0CV4rzmPP/OHxe4FSm3gC0Ai3AEHAE7KjuKZAPnAJjMhUWbEuZWgKalZ8HZlR2AqzZfJIA2JS5UaUfqOwDGJYZLyA0fQNsq2wdGJK5CuAE2NW/fmBJZseANZtvJIBtVToBPAF3wLrKvIJh6VT+K7Cq/3PAqspuAcvmI6UA7GuyhgHPA3vAmuqOgRXFfbHEaQU8TccUsFdmhoE1le0BK8p/BZZV1gesqOwGsGQ+UgrAuiZrHPA8sAusq+4YWFH8F0ucVsATdUwB+8CWAU8D2yrbA1aV/wosq6wPWFHZDbBkPlIKwLomaxzwPLALbKjuCFhR/BdLnFbAE3VMAfvAlgFPA9sq2wNWlf8KLKusD1hR2Q2wZD5SCsC6Jmsc8DywC2yo7ghYUfwXS5xWwBN1TAH7wJYBTwPbKtsDVpX/Ciwr/w/4AcLs4ZJdLnlAAAAAAElFTkSuQmCC">
+    <link rel="apple-touch-icon" href="data:image/png;base64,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">
+    <meta name="theme-color" content="#0f172a">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-green: #22c55e;
+            --color-green-glow: rgba(34, 197, 94, 0.4);
+            --color-orange: #f97316;
+            --color-orange-glow: rgba(249, 115, 22, 0.4);
+            --color-red: #ef4444;
+            --color-red-glow: rgba(239, 68, 68, 0.4);
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.8);
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--bg-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Fond animé */
+        .background-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150vmax;
+            height: 150vmax;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--color-green-glow) 0%, transparent 60%);
+            opacity: 0.3;
+            transition: background 0.5s ease, opacity 0.5s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .background-glow.orange {
+            background: radial-gradient(circle, var(--color-orange-glow) 0%, transparent 60%);
+            opacity: 0.5;
+        }
+
+        .background-glow.red {
+            background: radial-gradient(circle, var(--color-red-glow) 0%, transparent 60%);
+            opacity: 0.7;
+            animation: pulse-red 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-red {
+            from { transform: translate(-50%, -50%) scale(1); }
+            to { transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* Indicateur principal */
+        .meter-container {
+            position: relative;
+            width: min(80vw, 400px);
+            height: min(80vw, 400px);
+        }
+
+        .meter-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--meter-color, var(--color-green)) calc(var(--level, 0) * 1%),
+                rgba(51, 65, 85, 0.3) calc(var(--level, 0) * 1%)
+            );
+            transition: --level 0.1s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 0 60px var(--meter-glow, var(--color-green-glow)),
+                inset 0 0 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .meter-inner {
+            width: 75%;
+            height: 75%;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .meter-icon {
+            font-size: min(15vw, 80px);
+            transition: transform 0.2s ease;
+        }
+
+        .meter-icon.pulse {
+            animation: icon-pulse 0.3s ease;
+        }
+
+        @keyframes icon-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* États visuels */
+        .state-green .meter-ring {
+            --meter-color: var(--color-green);
+            --meter-glow: var(--color-green-glow);
+        }
+
+        .state-orange .meter-ring {
+            --meter-color: var(--color-orange);
+            --meter-glow: var(--color-orange-glow);
+        }
+
+        .state-red .meter-ring {
+            --meter-color: var(--color-red);
+            --meter-glow: var(--color-red-glow);
+        }
+
+        /* Message d'état */
+        .status-message {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 700;
+            color: var(--text-light);
+            text-align: center;
+            min-height: 3rem;
+            transition: color 0.3s ease;
+        }
+
+        .state-green .status-message { color: var(--color-green); }
+        .state-orange .status-message { color: var(--color-orange); }
+        .state-red .status-message { color: var(--color-red); }
+
+        /* Boutons de contrôle */
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .btn {
+            background: var(--bg-card);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            color: var(--text-muted);
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            background: rgba(51, 65, 85, 0.8);
+            color: var(--text-light);
+            border-color: rgba(148, 163, 184, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-green), #16a34a);
+            color: white;
+            border: none;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px var(--color-green-glow);
+        }
+
+        /* Panneau de réglages */
+        .settings-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+        }
+
+        .settings-panel.open {
+            transform: translateY(0);
+        }
+
+        .settings-content {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .settings-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .btn-close:hover {
+            color: var(--text-light);
+        }
+
+        .setting-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .setting-label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Slider personnalisé */
+        .slider-container {
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .slider-track {
+            height: 8px;
+            background: linear-gradient(to right, 
+                var(--color-green) 0%, 
+                var(--color-green) 33%, 
+                var(--color-orange) 33%, 
+                var(--color-orange) 66%, 
+                var(--color-red) 66%, 
+                var(--color-red) 100%
+            );
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .slider-track-reactive {
+            height: 8px;
+            background: linear-gradient(to right, 
+                #0d9488 0%,
+                #14b8a6 30%,
+                #6366f1 70%,
+                #818cf8 100%
+            );
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: transparent;
+            position: absolute;
+            top: 0.5rem;
+            left: 0;
+            cursor: pointer;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Sélecteur de micro */
+        .mic-select {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: var(--text-light);
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .mic-select:hover, .mic-select:focus {
+            border-color: rgba(148, 163, 184, 0.5);
+            outline: none;
+        }
+
+        /* Checkbox personnalisée */
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .checkbox-input {
+            display: none;
+        }
+
+        .checkbox-custom {
+            width: 22px;
+            height: 22px;
+            border: 2px solid rgba(148, 163, 184, 0.4);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .checkbox-input:checked + .checkbox-custom {
+            background: linear-gradient(135deg, var(--color-green), #16a34a);
+            border-color: var(--color-green);
+        }
+
+        .checkbox-input:checked + .checkbox-custom::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .checkbox-label:hover .checkbox-custom {
+            border-color: rgba(148, 163, 184, 0.7);
+        }
+
+        /* Écran de démarrage */
+        .start-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            z-index: 200;
+            padding: 2rem;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            cursor: pointer;
+        }
+
+        .start-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .start-subtitle {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .start-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Bouton soutien */
+        .support-btn {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            color: #ef4444;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 50;
+        }
+
+        .support-btn:hover {
+            transform: scale(1.1);
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        /* Popup de soutien */
+        .support-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            padding: 1rem;
+        }
+
+        .support-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .support-popup {
+            background: var(--bg-card);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .support-overlay.open .support-popup {
+            transform: scale(1);
+        }
+
+        .support-popup h2 {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .support-popup p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .support-popup .author {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .support-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            margin: 1rem 0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .support-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+        }
+
+        .support-thanks {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .support-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .support-close:hover {
+            color: var(--text-light);
+        }
+
+        .support-popup-inner {
+            position: relative;
+        }
+
+        /* Messages d'erreur */
+        .error-message {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid var(--color-red);
+            color: var(--color-red);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem;
+                gap: 1.5rem;
+            }
+
+            .settings-panel {
+                padding: 1rem;
+            }
+        }
+
+        @media (min-height: 800px) {
+            .meter-container {
+                width: min(70vw, 450px);
+                height: min(70vw, 450px);
+            }
+        }
+
+        /* Animation d'entrée */
+        @keyframes fade-in {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .container > * {
+            animation: fade-in 0.6s ease backwards;
+        }
+
+        .container > *:nth-child(1) { animation-delay: 0.1s; }
+        .container > *:nth-child(2) { animation-delay: 0.2s; }
+        .container > *:nth-child(3) { animation-delay: 0.3s; }
+
+        /* Support pour la propriété CSS personnalisée animée */
+        @property --level {
+            syntax: '<number>';
+            inherits: false;
+            initial-value: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Écran de démarrage (minimal - juste pour l'autorisation du micro) -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-icon">🎤</div>
+        <p class="start-subtitle">Cliquez n'importe où pour activer le microphone</p>
+        <div class="error-message" id="errorMessage" style="display: none;"></div>
+    </div>
+
+    <!-- Fond lumineux -->
+    <div class="background-glow" id="bgGlow"></div>
+
+    <!-- Contenu principal -->
+    <div class="container state-green" id="mainContainer">
+        <div class="meter-container">
+            <div class="meter-ring" id="meterRing">
+                <div class="meter-inner">
+                    <span class="meter-icon" id="meterIcon">😊</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-message" id="statusMessage">Parfait !</div>
+
+        <div class="controls">
+            <button class="btn" id="settingsBtn">⚙️ Ajuster la sensibilité</button>
+        </div>
+    </div>
+
+    <!-- Bouton soutien -->
+    <button class="support-btn" id="supportBtn" title="Soutenir ce projet">❤️</button>
+
+    <!-- Popup de soutien -->
+    <div class="support-overlay" id="supportOverlay">
+        <div class="support-popup">
+            <div class="support-popup-inner">
+                <button class="support-close" id="supportClose">×</button>
+                <h2>❤️ Soutenir ce projet</h2>
+                <p>Application créée par <span class="author">Max</span>.</p>
+                <p>Si cette application vous plaît, vous pouvez soutenir mon travail ici :</p>
+                <a href="https://fr.tipeee.com/maxtechno/" target="_blank" rel="noopener" class="support-link">Soutenir sur Tipeee</a>
+                <p class="support-thanks">Merci ! 🙏</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panneau de réglages -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-content">
+            <div class="settings-header">
+                <span class="settings-title">Réglages</span>
+                <button class="btn-close" id="closeSettingsBtn">×</button>
+            </div>
+
+            <div class="setting-group">
+                <label class="setting-label">Sensibilité au bruit</label>
+                <div class="slider-container">
+                    <div class="slider-track"></div>
+                    <input type="range" class="slider" id="sensitivitySlider" min="10" max="90" value="75">
+                </div>
+                <small style="color: var(--text-muted); font-size: 0.8rem;">
+                    ← Moins sensible | Plus sensible →
+                </small>
+            </div>
+
+            <div class="setting-group">
+                <label class="setting-label">Réactivité</label>
+                <div class="slider-container">
+                    <div class="slider-track-reactive"></div>
+                    <input type="range" class="slider" id="smoothingSlider" min="0" max="100" value="55">
+                </div>
+                <small style="color: var(--text-muted); font-size: 0.8rem;">
+                    ← Lissé (ambiance générale) | Réactif (tous les sons) →
+                </small>
+            </div>
+
+            <div class="setting-group">
+                <label class="setting-label">Source audio</label>
+                <select class="mic-select" id="micSelect">
+                    <option value="">Chargement...</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="alarmCheckbox" class="checkbox-input">
+                    <span class="checkbox-custom"></span>
+                    <span class="checkbox-text">Alarme sonore si niveau max</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // État de l'application
+        const state = {
+            audioContext: null,
+            analyser: null,
+            microphone: null,
+            isRunning: false,
+            sensitivity: 75,
+            smoothing: 55,
+            alarmEnabled: false,
+            alarmCooldown: false,
+            currentLevel: 0,
+            smoothedLevel: 0,
+            selectedDeviceId: null,
+            levelHistory: []
+        };
+
+        // Éléments DOM
+        const elements = {
+            startScreen: document.getElementById('startScreen'),
+            errorMessage: document.getElementById('errorMessage'),
+            mainContainer: document.getElementById('mainContainer'),
+            meterRing: document.getElementById('meterRing'),
+            meterIcon: document.getElementById('meterIcon'),
+            statusMessage: document.getElementById('statusMessage'),
+            bgGlow: document.getElementById('bgGlow'),
+            settingsBtn: document.getElementById('settingsBtn'),
+            settingsPanel: document.getElementById('settingsPanel'),
+            closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+            sensitivitySlider: document.getElementById('sensitivitySlider'),
+            smoothingSlider: document.getElementById('smoothingSlider'),
+            micSelect: document.getElementById('micSelect')
+        };
+
+        // Configuration des seuils (fixes)
+        const thresholds = {
+            orange: 45,
+            red: 75
+        };
+
+        // Calcul du multiplicateur de sensibilité
+        // slider 10 = très peu sensible (x0.3), slider 90 = très sensible (x4)
+        const getSensitivityMultiplier = () => {
+            const s = state.sensitivity;
+            return 0.3 * Math.pow(4 / 0.3, (s - 10) / 80);
+        };
+
+        // Taille de la fenêtre d'analyse en nombre de frames (~60 fps)
+        // slider 0 (très lissé) = 240 frames (~4 secondes)
+        // slider 100 (très réactif) = 6 frames (~0.1 seconde)
+        const getWindowSize = () => {
+            const s = state.smoothing;
+            // Échelle exponentielle inversée
+            return Math.round(6 + (240 - 6) * Math.pow(1 - s / 100, 2));
+        };
+
+        // Calcul de la médiane d'un tableau
+        const getMedian = (arr) => {
+            if (arr.length === 0) return 0;
+            const sorted = [...arr].sort((a, b) => a - b);
+            const mid = Math.floor(sorted.length / 2);
+            return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+        };
+
+        // Calcul d'un percentile (0-100)
+        const getPercentile = (arr, percentile) => {
+            if (arr.length === 0) return 0;
+            const sorted = [...arr].sort((a, b) => a - b);
+            const index = Math.floor((percentile / 100) * (sorted.length - 1));
+            return sorted[index];
+        };
+
+        // Jouer deux bips rapides
+        const playAlarmBeeps = () => {
+            if (state.alarmCooldown) return;
+            state.alarmCooldown = true;
+            
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            const playBeep = (startTime) => {
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                oscillator.frequency.value = 880;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, startTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.1);
+                
+                oscillator.start(startTime);
+                oscillator.stop(startTime + 0.1);
+            };
+            
+            playBeep(audioCtx.currentTime);
+            playBeep(audioCtx.currentTime + 0.15);
+            
+            // Cooldown de 2 secondes pour éviter les bips répétés
+            setTimeout(() => {
+                state.alarmCooldown = false;
+            }, 2000);
+        };
+
+        // Messages et icônes par état
+        const stateConfig = {
+            green: {
+                messages: ['Parfait !', 'Super !', 'Bravo !', 'Excellent !'],
+                icons: ['😊', '👍', '✨', '🌟']
+            },
+            orange: {
+                messages: ['Attention...', 'Un peu fort', 'Chuuut...'],
+                icons: ['🤫', '😐', '👀']
+            },
+            red: {
+                messages: ['Trop fort !', 'Silence !', 'Stop !'],
+                icons: ['🔇', '🛑', '⚠️']
+            }
+        };
+
+        // Charger les microphones disponibles
+        async function loadMicrophones() {
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const audioInputs = devices.filter(d => d.kind === 'audioinput');
+                
+                elements.micSelect.innerHTML = '';
+                
+                if (audioInputs.length === 0) {
+                    elements.micSelect.innerHTML = '<option value="">Aucun micro détecté</option>';
+                    return;
+                }
+
+                audioInputs.forEach((device, index) => {
+                    const option = document.createElement('option');
+                    option.value = device.deviceId;
+                    option.textContent = device.label || `Microphone ${index + 1}`;
+                    elements.micSelect.appendChild(option);
+                });
+
+                // Vérifier si le deviceId sauvegardé est toujours valide
+                const savedDevice = state.selectedDeviceId;
+                const isValidDevice = savedDevice && audioInputs.find(d => d.deviceId === savedDevice);
+                
+                if (isValidDevice) {
+                    elements.micSelect.value = savedDevice;
+                } else {
+                    // Utiliser le premier micro disponible
+                    state.selectedDeviceId = audioInputs[0]?.deviceId || null;
+                    if (state.selectedDeviceId) {
+                        elements.micSelect.value = state.selectedDeviceId;
+                    }
+                }
+            } catch (err) {
+                console.error('Erreur chargement micros:', err);
+            }
+        }
+
+        // Initialiser l'audio
+        async function initAudio(deviceId = null) {
+            try {
+                // Arrêter l'ancien flux si existant
+                if (state.microphone) {
+                    state.microphone.getTracks().forEach(track => track.stop());
+                }
+
+                // D'abord essayer avec le deviceId spécifié, sinon utiliser le micro par défaut
+                let constraints = { audio: true };
+                
+                if (deviceId) {
+                    constraints = { audio: { deviceId: { ideal: deviceId } } };
+                }
+
+                try {
+                    state.microphone = await navigator.mediaDevices.getUserMedia(constraints);
+                } catch (e) {
+                    // Si ça échoue avec le deviceId, réessayer avec le micro par défaut
+                    console.log('Micro spécifié non disponible, utilisation du micro par défaut');
+                    state.microphone = await navigator.mediaDevices.getUserMedia({ audio: true });
+                }
+                
+                // Recharger la liste des micros (pour avoir les labels)
+                await loadMicrophones();
+
+                if (!state.audioContext) {
+                    state.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+
+                // Reprendre le contexte audio si suspendu
+                if (state.audioContext.state === 'suspended') {
+                    await state.audioContext.resume();
+                }
+
+                const source = state.audioContext.createMediaStreamSource(state.microphone);
+                state.analyser = state.audioContext.createAnalyser();
+                state.analyser.fftSize = 256;
+                state.analyser.smoothingTimeConstant = 0.8;
+                
+                source.connect(state.analyser);
+                
+                return true;
+            } catch (err) {
+                console.error('Erreur initialisation audio:', err);
+                throw err;
+            }
+        }
+
+        // Analyser le niveau sonore
+        function getAudioLevel() {
+            if (!state.analyser) return 0;
+
+            const dataArray = new Uint8Array(state.analyser.frequencyBinCount);
+            state.analyser.getByteFrequencyData(dataArray);
+
+            // Calculer le niveau moyen
+            let sum = 0;
+            for (let i = 0; i < dataArray.length; i++) {
+                sum += dataArray[i];
+            }
+            const average = sum / dataArray.length;
+
+            // Normaliser entre 0 et 100
+            return Math.min(100, (average / 128) * 100);
+        }
+
+        // Mettre à jour l'affichage
+        let lastState = 'green';
+        let lastIconChange = 0;
+        let greenTimer = null;
+
+        function showPositiveMessage() {
+            const config = stateConfig['green'];
+            const msgIndex = Math.floor(Math.random() * config.messages.length);
+            const iconIndex = Math.floor(Math.random() * config.icons.length);
+            
+            elements.statusMessage.textContent = config.messages[msgIndex];
+            elements.meterIcon.textContent = config.icons[iconIndex];
+            elements.meterIcon.classList.add('pulse');
+            setTimeout(() => elements.meterIcon.classList.remove('pulse'), 300);
+        }
+
+        function updateDisplay() {
+            const rawLevel = getAudioLevel();
+            
+            // Appliquer le multiplicateur de sensibilité
+            const amplifiedLevel = Math.min(100, rawLevel * getSensitivityMultiplier());
+            
+            // Ajouter au buffer (taille max = 300 frames = 5 sec)
+            state.levelHistory.push(amplifiedLevel);
+            if (state.levelHistory.length > 300) {
+                state.levelHistory.shift();
+            }
+            
+            // Obtenir la fenêtre de travail
+            const windowSize = Math.min(getWindowSize(), state.levelHistory.length);
+            const recentLevels = state.levelHistory.slice(-windowSize);
+            
+            // Utiliser la médiane pour ignorer les pics isolés
+            // Plus le slider est vers "réactif", plus on prend un percentile élevé
+            const percentile = 50 + (state.smoothing / 100) * 40; // 50% à 90%
+            const filteredLevel = getPercentile(recentLevels, percentile);
+            
+            // Lissage visuel doux pour éviter les saccades
+            state.smoothedLevel += (filteredLevel - state.smoothedLevel) * 0.2;
+            const level = state.smoothedLevel;
+
+            // Mettre à jour l'anneau
+            elements.meterRing.style.setProperty('--level', level);
+
+            // Déclencher l'alarme si niveau max atteint
+            if (state.alarmEnabled && level >= 99) {
+                playAlarmBeeps();
+            }
+
+            // Déterminer l'état (seuils fixes)
+            let newState = 'green';
+            
+            if (level >= thresholds.red) {
+                newState = 'red';
+            } else if (level >= thresholds.orange) {
+                newState = 'orange';
+            }
+
+            // Mettre à jour si l'état change
+            if (newState !== lastState) {
+                elements.mainContainer.className = `container state-${newState}`;
+                elements.bgGlow.className = `background-glow ${newState === 'green' ? '' : newState}`;
+                
+                // Annuler le timer si on quitte le vert
+                if (greenTimer) {
+                    clearTimeout(greenTimer);
+                    greenTimer = null;
+                }
+                
+                const now = Date.now();
+                
+                if (newState === 'green' && (lastState === 'orange' || lastState === 'red')) {
+                    // On revient dans le vert : lancer un timer pour afficher un message positif
+                    greenTimer = setTimeout(() => {
+                        if (lastState === 'green') {
+                            showPositiveMessage();
+                        }
+                        greenTimer = null;
+                    }, 2500);
+                } else if (newState !== 'green') {
+                    // Changer le message immédiatement pour orange/rouge
+                    const config = stateConfig[newState];
+                    
+                    if (now - lastIconChange > 500) {
+                        const msgIndex = Math.floor(Math.random() * config.messages.length);
+                        const iconIndex = Math.floor(Math.random() * config.icons.length);
+                        
+                        elements.statusMessage.textContent = config.messages[msgIndex];
+                        elements.meterIcon.textContent = config.icons[iconIndex];
+                        elements.meterIcon.classList.add('pulse');
+                        setTimeout(() => elements.meterIcon.classList.remove('pulse'), 300);
+                        
+                        lastIconChange = now;
+                    }
+                }
+                
+                lastState = newState;
+            }
+
+            if (state.isRunning) {
+                requestAnimationFrame(updateDisplay);
+            }
+        }
+
+        // Démarrer l'application
+        async function start() {
+            if (state.isRunning) return;
+            
+            elements.errorMessage.style.display = 'none';
+
+            try {
+                await initAudio(state.selectedDeviceId);
+                state.isRunning = true;
+                elements.startScreen.classList.add('hidden');
+                updateDisplay();
+            } catch (err) {
+                let message = 'Impossible d\'accéder au microphone.';
+                
+                if (err.name === 'NotAllowedError') {
+                    message = 'L\'accès au microphone a été refusé. Veuillez autoriser l\'accès dans les paramètres de votre navigateur.';
+                } else if (err.name === 'NotFoundError') {
+                    message = 'Aucun microphone n\'a été détecté sur cet appareil.';
+                }
+                
+                elements.errorMessage.textContent = message;
+                elements.errorMessage.style.display = 'block';
+            }
+        }
+
+        // Gestion des événements - clic n'importe où sur l'écran de démarrage
+        elements.startScreen.addEventListener('click', start);
+
+        elements.settingsBtn.addEventListener('click', () => {
+            elements.settingsPanel.classList.add('open');
+        });
+
+        elements.closeSettingsBtn.addEventListener('click', () => {
+            elements.settingsPanel.classList.remove('open');
+        });
+
+        elements.sensitivitySlider.addEventListener('input', (e) => {
+            state.sensitivity = parseInt(e.target.value);
+            localStorage.setItem('sensitivity', state.sensitivity);
+        });
+
+        elements.smoothingSlider.addEventListener('input', (e) => {
+            state.smoothing = parseInt(e.target.value);
+            localStorage.setItem('smoothing', state.smoothing);
+        });
+
+        // Gestion de la checkbox d'alarme
+        const alarmCheckbox = document.getElementById('alarmCheckbox');
+        alarmCheckbox.addEventListener('change', (e) => {
+            state.alarmEnabled = e.target.checked;
+            localStorage.setItem('alarmEnabled', state.alarmEnabled);
+        });
+
+        elements.micSelect.addEventListener('change', async (e) => {
+            const deviceId = e.target.value;
+            state.selectedDeviceId = deviceId;
+            localStorage.setItem('selectedMic', deviceId);
+            
+            if (state.isRunning) {
+                try {
+                    await initAudio(deviceId);
+                } catch (err) {
+                    console.error('Erreur changement de micro:', err);
+                }
+            }
+        });
+
+        // Gestion de la popup de soutien
+        const supportBtn = document.getElementById('supportBtn');
+        const supportOverlay = document.getElementById('supportOverlay');
+        const supportClose = document.getElementById('supportClose');
+
+        supportBtn.addEventListener('click', () => {
+            supportOverlay.classList.add('open');
+        });
+
+        supportClose.addEventListener('click', () => {
+            supportOverlay.classList.remove('open');
+        });
+
+        supportOverlay.addEventListener('click', (e) => {
+            if (e.target === supportOverlay) {
+                supportOverlay.classList.remove('open');
+            }
+        });
+
+        // Fermer les réglages en cliquant en dehors
+        document.addEventListener('click', (e) => {
+            if (elements.settingsPanel.classList.contains('open') &&
+                !elements.settingsPanel.contains(e.target) &&
+                e.target !== elements.settingsBtn) {
+                elements.settingsPanel.classList.remove('open');
+            }
+        });
+
+        // Charger les préférences sauvegardées
+        function loadPreferences() {
+            const savedSensitivity = localStorage.getItem('sensitivity');
+            if (savedSensitivity) {
+                state.sensitivity = parseInt(savedSensitivity);
+                elements.sensitivitySlider.value = state.sensitivity;
+            }
+            
+            const savedSmoothing = localStorage.getItem('smoothing');
+            if (savedSmoothing !== null) {
+                state.smoothing = parseInt(savedSmoothing);
+                elements.smoothingSlider.value = state.smoothing;
+            }
+            
+            const savedAlarm = localStorage.getItem('alarmEnabled');
+            if (savedAlarm !== null) {
+                state.alarmEnabled = savedAlarm === 'true';
+                document.getElementById('alarmCheckbox').checked = state.alarmEnabled;
+            }
+            
+            // Le deviceId sauvegardé sera validé lors du chargement des micros
+            state.selectedDeviceId = localStorage.getItem('selectedMic') || null;
+        }
+
+        // Initialisation
+        loadPreferences();
+        
+        // Charger les micros puis tenter le démarrage auto
+        loadMicrophones().then(() => {
+            // Tentative de démarrage automatique
+            // (échouera si l'utilisateur n'a pas encore donné l'autorisation, 
+            // dans ce cas l'écran de démarrage reste visible)
+            start();
+        });
+
+        // Recharger les micros quand un périphérique change
+        navigator.mediaDevices.addEventListener('devicechange', loadMicrophones);
+    </script>
+</body>
+</html>
